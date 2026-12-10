@@ -241,9 +241,9 @@ footer a:hover{opacity:1;color:var(--ball)}
   <div class="price rv">
     <h3>Team pricing</h3>
     <ul>
-      <li><span>Tees</span><b>from $26.99</b></li>
-      <li><span>Crewnecks</span><b>from $41.99</b></li>
-      <li><span>Hoodies</span><b>from $47.99</b></li>
+      <li><span>Tees</span><b>from $31.99</b></li>
+      <li><span>Crewnecks</span><b>from $44.99</b></li>
+      <li><span>Hoodies</span><b>from $52.99</b></li>
       <li><span>Dad hats</span><b>from $29.99</b></li>
       <li><span>Design preview</span><b>Free</b></li>
     </ul>
@@ -276,29 +276,29 @@ footer a:hover{opacity:1;color:var(--ball)}
   <div class="about"><b>Kitchen Line Co.</b>Vintage-style pickleball apparel,<br>printed to order in the US.</div>
   <div><b>Shop</b><a href="#shop" data-f="tees">Tees</a><a href="#shop" data-f="warm">Hoodies & crews</a><a href="#shop" data-f="gifts">Hats & gifts</a></div>
   <div><b>Help</b><a href="#faq">Shipping & returns</a><a href="#team">Team orders</a><a id="contact" href="#join">Contact</a></div>
-  <p class="fine"><span>© <span id="yr"></span> Kitchen Line Co.</span><span>Secure checkout by Printify</span></p>
+  <p class="fine"><span>© <span id="yr"></span> Kitchen Line Co.</span><span>Secure checkout by Fourthwall</span></p>
 </div></footer>
 
 <script>
 {
 // ===== SETTINGS =====
-const SHOP_URL = "https://kitchen-line-co.printify.me"; // Printify Pop-Up Store
+const SHOP_URL = "https://kitchen-line-co-shop.fourthwall.com"; // Fourthwall store
 const FORM_URL = "";  // optional free Formspree endpoint for sign-ups, e.g. https://formspree.io/f/xxxx
 const EMAIL = "";     // store contact email
-const S = SHOP_URL + "/product/";
+const S = SHOP_URL + "/products/";
 const P = [
- {n:"Pickleball Social Club Tee",c:"tees",p:26.99,col:"Black",img:"sunset",tag:"New",id:35883332},
- {n:"Non-Volley Zone Patrol Hoodie",c:"warm",p:47.99,col:"Back print · 2 colours",img:"patrol",tag:"New",id:35883430},
- {n:"One More Game Tee",c:"tees",p:26.99,col:"White",img:"onemore",tag:"New",id:35883390},
- {n:"Kitchen Line Athletic Dept. Tee",c:"tees",p:26.99,col:"Black",img:"athletic",tag:"New",id:35883364},
- {n:"Stay Out of the Kitchen Tee",c:"tees",p:26.99,col:"White",img:"stay",tag:"Staff pick",id:35866124},
- {n:"Dink Responsibly Tee",c:"tees",p:26.99,col:"Black",img:"dink",id:35866128},
- {n:"0-0-2 Let's Go Tee",c:"tees",p:26.99,col:"White",img:"002",id:35866123},
- {n:"Born to Dink Hoodie",c:"warm",p:47.99,col:"2 colours",img:"hoodie-2",alt:"hoodie",id:35866120},
- {n:"Kitchen Certified Crewneck",c:"warm",p:41.99,col:"2 colours",img:"crew",alt:"crew-2",id:35866125},
- {n:"Third Shot Drop Club Hat",c:"gifts",p:29.99,col:"2 colours",img:"hat-2",alt:"hat",id:35866126},
- {n:"Kitchen Certified Mug",c:"gifts",p:17.99,col:"11 oz",img:"mug",id:35866127},
- {n:"I Have a Dinking Problem Tote",c:"gifts",p:21.99,col:"Natural",img:"tote-2",alt:"tote",id:35866121}
+ {n:"Pickleball Social Club Tee",c:"tees",p:31.99,col:"Comfort Colors · Black",img:"sunset",tag:"New",id:"pickleball-social-club-retro-sunset-tee"},
+ {n:"Non-Volley Zone Patrol Hoodie",c:"warm",p:59.99,col:"Back print · Black",img:"patrol",tag:"New",id:"non-volley-zone-patrol-pickleball-hoodie"},
+ {n:"One More Game Tee",c:"tees",p:31.99,col:"Comfort Colors · White",img:"onemore",tag:"New",id:"one-more-game-funny-pickleball-tee"},
+ {n:"Kitchen Line Athletic Dept. Tee",c:"tees",p:31.99,col:"Comfort Colors · Black",img:"athletic",tag:"New",id:"kitchen-line-athletic-dept-pickleball-tee"},
+ {n:"Stay Out of the Kitchen Tee",c:"tees",p:31.99,col:"Comfort Colors · White",img:"stay",tag:"Staff pick",id:"stay-out-of-the-kitchen-pickleball-tee"},
+ {n:"Dink Responsibly Tee",c:"tees",p:31.99,col:"Comfort Colors · Black",img:"dink",id:"dink-responsibly-pickleball-tee"},
+ {n:"0-0-2 Let's Go Tee",c:"tees",p:31.99,col:"Comfort Colors · White",img:"002",id:"0-0-2-lets-go-pickleball-tee"},
+ {n:"Born to Dink Hoodie",c:"warm",p:52.99,col:"Black",img:"hoodie-2",alt:"hoodie",id:"born-to-dink-pickleball-hoodie"},
+ {n:"Kitchen Certified Crewneck",c:"warm",p:44.99,col:"Sand",img:"crew",alt:"crew-2",id:"kitchen-certified-pickleball-crewneck-sweatshirt"},
+ {n:"Third Shot Drop Club Hat",c:"gifts",p:29.99,col:"Embroidered · Black",img:"hat-2",alt:"hat",id:"third-shot-drop-club-embroidered-dad-hat"},
+ {n:"Kitchen Certified Mug",c:"gifts",p:18.99,col:"11 oz",img:"mug",id:"kitchen-certified-pickleball-mug"},
+ {n:"I Have a Dinking Problem Tote",c:"gifts",p:26.99,col:"Natural",img:"tote-2",alt:"tote",id:"i-have-a-dinking-problem-tote-bag"}
 ];
 const TABS=[["all","All"],["tees","Tees"],["warm","Hoodies & crews"],["gifts","Hats & gifts"]];
 const SLOGANS=["Stay out of the kitchen","Dink responsibly","0-0-2, let's go","Born to dink","Third shot drop club","Kitchen certified","I have a dinking problem"];
