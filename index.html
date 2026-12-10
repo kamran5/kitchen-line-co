@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Line Co.</title>
+<meta name="claude:search" content="Online shop for a small pickleball apparel brand selling vintage-style print-on-demand tees, hoodies, a crewneck, a dad hat, a mug and a tote. Visitors filter the product photos by type and follow each one to checkout. Cream paper look with a top-down green court hero, a yellow slogan ticker, navy and coral accents and condensed jersey lettering.">
+<meta name="description" content="Vintage-style pickleball tees, hoodies, hats and gifts. Printed to order and shipped from the US.">
+<meta property="og:title" content="Kitchen Line Co. | Pickleball apparel">
+<meta property="og:description" content="Vintage-style pickleball tees, hoodies, hats and gifts. Printed to order.">
+<meta property="og:image" content="img/stay.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d9f23f'/%3E%3Cg fill='%231b2f52'%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='9' cy='11' r='2.2'/%3E%3Ccircle cx='23' cy='11' r='2.2'/%3E%3Ccircle cx='9' cy='21' r='2.2'/%3E%3Ccircle cx='23' cy='21' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* IDEA   a vintage athletic club: cream paper, navy ink, coral and optic-yellow, like the prints themselves
+   DETAIL the hero is a top-down pickleball court; the kitchen (non-volley zone) is shaded coral
+   TYPE   Archivo (condensed 850 for jersey lettering, normal width for body) + Caveat Brush for hand-painted accents
+   MOTION one slogan ticker, gentle reveal on scroll, hover photo swap; all off under reduced motion */
+:root{
+ --paper:#f4efe4;--paper2:#ebe4d4;--ink:#1b2f52;--ink2:#41506b;--coral:#ef5a3c;--ball:#d9f23f;--court:#2f6b4f;--rule:#d6ccb6;
+ --cond:"Archivo",system-ui,sans-serif;--r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--cond);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--cond);font-stretch:68%;font-weight:850;line-height:.92;letter-spacing:-.005em;margin:0;text-transform:uppercase}
+h1{font-size:clamp(54px,8.2vw,118px)}
+h2{font-size:clamp(40px,6vw,80px)}
+.script{font-family:"Caveat Brush",cursive;text-transform:none;font-weight:400;color:var(--coral);letter-spacing:0;font-stretch:100%}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(56px,8vw,120px) 0}
+.kicker{margin:0;font:700 13px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--paper);font:700 16px var(--cond);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.note{background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.06em;text-align:center;padding:9px 16px;text-transform:uppercase}
+.note b{color:var(--ball);font-weight:600}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:8px 28px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:850 24px/1 var(--cond);font-stretch:68%;text-transform:uppercase;letter-spacing:.02em}
+.logo i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ball);box-shadow:inset 0 0 0 2px var(--ink);position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,var(--ink) 1.6px,transparent 2px) 0 0/7px 7px}
+nav .links{display:flex;gap:26px}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav .links a:hover::after{transform:scaleX(1)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+.hero{position:relative;overflow:hidden;background:var(--court);color:var(--paper)}
+.hero .court{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,8vw,110px)}
+.hero h1{margin-top:18px}
+.hero h1 .script{display:block;font-size:.5em;color:var(--ball);margin:.08em 0 .04em .1em;transform:rotate(-4deg);transform-origin:left}
+.hero p.lede{font-size:clamp(17px,1.5vw,20px);max-width:36ch;margin:22px 0 30px;color:#e6efe8}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{background:var(--ball);color:var(--ink);border-color:var(--ball)}
+.hero .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hero .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(244,239,228,.6)}
+.hero .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14px;color:#dbe8df}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ball)}
+.stack{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:end;width:100%}
+.stack a{position:absolute;display:block;border-radius:var(--r);overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -20px rgba(10,25,15,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{width:66%;aspect-ratio:1;left:0;top:4%;transform:rotate(-4deg);z-index:2}
+.stack .b{width:48%;aspect-ratio:1;right:0;top:0;transform:rotate(5deg)}
+.stack .c{width:46%;aspect-ratio:1;right:4%;bottom:0;transform:rotate(-2deg);z-index:3}
+.stack a:hover{transform:rotate(0) scale(1.03);z-index:4}
+.stack .tagline{position:absolute;left:4%;bottom:6%;z-index:5;background:var(--coral);color:#fff;font:850 15px/1.1 var(--cond);font-stretch:75%;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;border-radius:8px;transform:rotate(-6deg)}
+
+.ticker{background:var(--ball);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;padding:14px 0;animation:tick 40s linear infinite;font:850 22px/1 var(--cond);font-stretch:68%;text-transform:uppercase;letter-spacing:.04em}
+.ticker span{display:inline-flex;align-items:center;gap:38px;padding-right:38px}
+.ticker span::after{content:"●";font-size:12px;color:var(--coral)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 32px;margin-bottom:36px}
+.shop-head h2{margin-top:14px}
+.shop-head h2 .script,.faq h2 .script{font-size:.55em;display:inline-block;transform:rotate(-3deg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--cond);cursor:pointer;transition:background .2s,color .2s}
+.filters button:hover{background:var(--paper2)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.filters small{opacity:.6;margin-left:6px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px}
+.item{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.ph{position:relative;aspect-ratio:1;background:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:10px;box-shadow:0 1px 0 var(--rule),0 14px 30px -22px rgba(27,47,82,.5)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph img+img{opacity:0}
+.item:hover .ph img{transform:scale(1.04)}
+.item:hover .ph img+img{opacity:1}
+.ph .tag{position:absolute;left:12px;top:12px;z-index:2;background:var(--ink);color:var(--paper);font:700 12px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.ph .go{position:absolute;right:12px;bottom:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;transform:translateY(8px);opacity:0;transition:.25s}
+.item:hover .go,.item:focus-visible .go{transform:none;opacity:1}
+.item h3{font:700 18px/1.2 var(--cond);font-stretch:85%;text-transform:none;letter-spacing:0}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink2);font-size:14px}
+.meta b{color:var(--ink);font:800 18px var(--cond);white-space:nowrap}
+
+.why{background:var(--paper2);border-block:1px solid var(--rule)}
+.why .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.why .wrap>div{border-top:3px solid var(--ink);padding-top:18px}
+.why b{display:block;font:850 30px/1 var(--cond);font-stretch:68%;text-transform:uppercase;margin-bottom:8px}
+.why p{margin:0;color:var(--ink2);max-width:36ch}
+
+.team{background:var(--ink);color:var(--paper)}
+.team .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.team .kicker{color:var(--ball)}
+.team h2{margin:16px 0 18px}
+.team h2 .script{color:var(--ball)}
+.team p{margin:0;font-size:18px;color:#c9d2e2;max-width:50ch}
+.team .btn{margin-top:30px;background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.team .btn:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.price{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:8px 26px 12px;transform:rotate(1.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.price h3{font-size:30px;padding:18px 0 8px}
+.price ul{margin:0;padding:0;list-style:none}
+.price li{padding:14px 0;border-top:1.5px dashed var(--rule);display:flex;justify-content:space-between;gap:16px;font-weight:500}
+.price li b{font:800 18px var(--cond);white-space:nowrap}
+.price li:last-child b{color:var(--court)}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,6vw,96px)}
+.faq h2{margin-top:14px}
+details{border-bottom:1.5px solid var(--rule)}
+details:first-child{border-top:1.5px solid var(--rule)}
+summary{cursor:pointer;padding:22px 0;font:700 19px/1.3 var(--cond);font-stretch:90%;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/12px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--ball)}
+details p{margin:0 0 22px;color:var(--ink2);max-width:62ch}
+
+.join{padding-top:0}
+.join .card{background:var(--coral);color:#fff;border-radius:calc(var(--r)*2);padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;overflow:hidden}
+.join .card::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--ball);
+ -webkit-mask:radial-gradient(circle,transparent 9px,#000 10px) 0 0/44px 44px;mask:radial-gradient(circle,transparent 9px,#000 10px) 0 0/44px 44px}
+.join h2{color:#fff}
+.join h2 .script{color:var(--ball);font-size:.6em;display:inline-block;transform:rotate(-3deg)}
+.join p{margin:12px 0 0;font-size:18px}
+form{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+input{flex:1 1 220px;font:16px var(--cond);min-height:54px;padding:0 20px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--ink)}
+.join .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.join .btn:hover{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+#msg{flex-basis:100%;margin:4px 0 0 8px;font-size:15px;min-height:1.4em;font-weight:600}
+
+footer{background:var(--ink);color:var(--paper);padding:64px 0 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer .big{font:850 clamp(48px,9vw,120px)/.9 var(--cond);font-stretch:62%;text-transform:uppercase;color:var(--ball);grid-column:1/-1;margin-bottom:24px}
+footer b{display:block;margin-bottom:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0cc}
+footer a{display:block;text-decoration:none;opacity:.85;padding:3px 0}
+footer a:hover{opacity:1;color:var(--ball)}
+.fine{grid-column:1/-1;border-top:1px solid rgba(244,239,228,.18);padding-top:20px;margin:20px 0 0;opacity:.6;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){
+ nav .links{display:none}
+ .hero .wrap,.team .wrap,.faq .wrap,.join .card{grid-template-columns:minmax(0,1fr)}
+ .stack{justify-self:center;max-width:440px}
+ .why .wrap{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+ .item h3{font-size:16px}
+ footer .wrap{grid-template-columns:1fr 1fr}footer .about{grid-column:1/-1}
+ .price{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ticker div{animation:none}
+ .rv{opacity:1;transform:none}
+ *,*::before,*::after{transition-duration:0s!important}
+}
+</style>
+</head>
+<body>
+<div class="note">Printed to order · <b>US delivery in about 5–12 business days</b></div>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Kitchen Line Co.</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#team">Team orders</a><a href="#faq">Help</a></div>
+  <a class="btn" href="#shop">Shop now</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="court" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="720" fill="#2f6b4f"/>
+    <rect x="120" y="60" width="1200" height="600" fill="#3a7a5b" stroke="#f4efe4" stroke-opacity=".5" stroke-width="5"/>
+    <rect x="600" y="60" width="240" height="600" fill="#ef5a3c" fill-opacity=".2"/>
+    <g stroke="#f4efe4" stroke-opacity=".5" stroke-width="5">
+      <line x1="600" y1="60" x2="600" y2="660"/><line x1="840" y1="60" x2="840" y2="660"/>
+      <line x1="120" y1="360" x2="600" y2="360"/><line x1="840" y1="360" x2="1320" y2="360"/>
+    </g>
+    <line x1="720" y1="40" x2="720" y2="680" stroke="#f4efe4" stroke-opacity=".75" stroke-width="7" stroke-dasharray="14 10"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="kicker" style="color:#dbe8df">Pickleball apparel · Est. on the line</p>
+      <h1>Stay out <span class="script">of the</span>kitchen.</h1>
+      <p class="lede">Vintage-style shirts, hoodies and hats for people who take the soft game seriously and themselves less so.</p>
+      <div class="ctas">
+        <a class="btn" href="#shop">Shop all 12 pieces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#team">Team orders</a>
+      </div>
+      <div class="facts"><span>No minimums</span><span>Printed in the US</span><span>Reprint if it arrives damaged</span></div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<main>
+<section class="band" id="shop"><div class="wrap">
+  <div class="shop-head rv">
+    <div><p class="kicker">The pro shop</p><h2>Fresh off <span class="script">the</span> court</h2></div>
+    <div class="filters" role="group" aria-label="Filter products" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="why band" aria-label="Why Kitchen Line Co."><div class="wrap">
+  <div class="rv"><b>Made when you order</b><p>Nothing sits in a warehouse. Each piece is printed for you, so there's no waste and no dead stock.</p></div>
+  <div class="rv"><b>Worn-in from day one</b><p>Distressed, vintage club prints on soft everyday blanks you'll wear off the court too.</p></div>
+  <div class="rv"><b>We fix mistakes</b><p>If it arrives damaged or misprinted, send a photo within 30 days and we'll reprint it or refund you.</p></div>
+</div></section>
+
+<section class="band team" id="team"><div class="wrap">
+  <div class="rv">
+    <p class="kicker">Clubs & leagues</p>
+    <h2>Suit up <span class="script">the whole</span> squad.</h2>
+    <p>Put your club name on any of our designs, or send us your own. There's no minimum. Each player orders their own size and it ships to their door, so nobody has to collect money or hand out boxes.</p>
+    <a class="btn" id="teamBtn" href="#join">Ask about a team order</a>
+  </div>
+  <div class="price rv">
+    <h3>Team pricing</h3>
+    <ul>
+      <li><span>Tees</span><b>from $26.99</b></li>
+      <li><span>Crewnecks</span><b>from $41.99</b></li>
+      <li><span>Hoodies</span><b>from $47.99</b></li>
+      <li><span>Dad hats</span><b>from $29.99</b></li>
+      <li><span>Design preview</span><b>Free</b></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="wrap">
+  <div class="rv"><p class="kicker">Help</p><h2>Good <span class="script">to</span> know</h2></div>
+  <div class="rv">
+    <details><summary>How long will my order take?</summary><p>Your item is printed in 2 to 5 business days, then US delivery takes about 3 to 7 more. You get a tracking link by email when it ships.</p></details>
+    <details><summary>It arrived damaged or misprinted</summary><p>Email us a photo within 30 days of delivery and we'll reprint it or refund you.</p></details>
+    <details><summary>Can I return something that doesn't fit?</summary><p>Each piece is made to order, so we can't take returns for size. Every product page has a size chart. The tees and hoodies are unisex and fit true to size; size up for a looser fit.</p></details>
+    <details><summary>Do you ship outside the US?</summary><p>Yes, to most countries. You'll see the cost and timing at checkout.</p></details>
+    <details><summary>How do I pay?</summary><p>Checkout runs on our store partner's secure page. You'll see the full price with shipping before you pay.</p></details>
+  </div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+  <div class="card rv">
+    <div><h2>New drops <span class="script">now &amp; then</span></h2><p>One email when something new lands. That's it.</p></div>
+    <form id="jf" novalidate><label for="em" style="position:absolute;left:-9999px">Email address</label>
+      <input id="em" type="email" required placeholder="you@example.com" autocomplete="email">
+      <button class="btn" type="submit">Sign me up</button><p id="msg" role="status"></p></form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big" aria-hidden="true">Dink responsibly.</div>
+  <div class="about"><b>Kitchen Line Co.</b>Vintage-style pickleball apparel,<br>printed to order in the US.</div>
+  <div><b>Shop</b><a href="#shop" data-f="tees">Tees</a><a href="#shop" data-f="warm">Hoodies & crews</a><a href="#shop" data-f="gifts">Hats & gifts</a></div>
+  <div><b>Help</b><a href="#faq">Shipping & returns</a><a href="#team">Team orders</a><a id="contact" href="#join">Contact</a></div>
+  <p class="fine"><span>© <span id="yr"></span> Kitchen Line Co.</span><span>Secure checkout by Printify</span></p>
+</div></footer>
+
+<script>
+{
+// ===== SETTINGS =====
+const SHOP_URL = "https://kitchen-line-co.printify.me"; // Printify Pop-Up Store
+const FORM_URL = "";  // optional free Formspree endpoint for sign-ups, e.g. https://formspree.io/f/xxxx
+const EMAIL = "";     // store contact email
+const S = SHOP_URL + "/product/";
+const P = [
+ {n:"Pickleball Social Club Tee",c:"tees",p:26.99,col:"Black",img:"sunset",tag:"New",id:35883332},
+ {n:"Non-Volley Zone Patrol Hoodie",c:"warm",p:47.99,col:"Back print · 2 colours",img:"patrol",tag:"New",id:35883430},
+ {n:"One More Game Tee",c:"tees",p:26.99,col:"White",img:"onemore",tag:"New",id:35883390},
+ {n:"Kitchen Line Athletic Dept. Tee",c:"tees",p:26.99,col:"Black",img:"athletic",tag:"New",id:35883364},
+ {n:"Stay Out of the Kitchen Tee",c:"tees",p:26.99,col:"White",img:"stay",tag:"Staff pick",id:35866124},
+ {n:"Dink Responsibly Tee",c:"tees",p:26.99,col:"Black",img:"dink",id:35866128},
+ {n:"0-0-2 Let's Go Tee",c:"tees",p:26.99,col:"White",img:"002",id:35866123},
+ {n:"Born to Dink Hoodie",c:"warm",p:47.99,col:"2 colours",img:"hoodie-2",alt:"hoodie",id:35866120},
+ {n:"Kitchen Certified Crewneck",c:"warm",p:41.99,col:"2 colours",img:"crew",alt:"crew-2",id:35866125},
+ {n:"Third Shot Drop Club Hat",c:"gifts",p:29.99,col:"2 colours",img:"hat-2",alt:"hat",id:35866126},
+ {n:"Kitchen Certified Mug",c:"gifts",p:17.99,col:"11 oz",img:"mug",id:35866127},
+ {n:"I Have a Dinking Problem Tote",c:"gifts",p:21.99,col:"Natural",img:"tote-2",alt:"tote",id:35866121}
+];
+const TABS=[["all","All"],["tees","Tees"],["warm","Hoodies & crews"],["gifts","Hats & gifts"]];
+const SLOGANS=["Stay out of the kitchen","Dink responsibly","0-0-2, let's go","Born to dink","Third shot drop club","Kitchen certified","I have a dinking problem"];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const url=x=>S+x.id;
+
+// hero photo stack
+const pick=["sunset","patrol","onemore"].map(i=>P.find(x=>x.img===i));
+$("stack").innerHTML=pick.map((x,i)=>`<a class="${"abc"[i]}" href="${url(x)}" target="_blank" rel="noopener" aria-label="${esc(x.n)}, $${x.p.toFixed(2)}"><img src="img/${x.img}.jpg" alt="" width="1200" height="1200"></a>`).join("")+`<div class="tagline" aria-hidden="true">No minimums.<br>No dead stock.</div>`;
+
+// slogan ticker, doubled for a seamless loop
+const t=SLOGANS.map(s=>`<span>${esc(s)}</span>`).join("");$("tick").innerHTML=t+t;
+
+// shop grid
+let cur="all";
+const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+const render=()=>{
+ $("tabs").innerHTML=TABS.map(([id,l])=>{const n=id==="all"?P.length:P.filter(x=>x.c===id).length;return `<button type="button" data-c="${id}" aria-pressed="${id===cur}">${l}<small>${n}</small></button>`}).join("");
+ $("grid").innerHTML=P.filter(x=>cur==="all"||x.c===cur).map(x=>{const alt=x.alt||x.img+"-2";return `<a class="item" href="${url(x)}" target="_blank" rel="noopener">
+  <div class="ph"><img src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy" width="1200" height="1200"><img src="img/${alt}.jpg" alt="" loading="lazy" width="1200" height="1200">${x.tag?`<span class="tag">${esc(x.tag)}</span>`:""}<span class="go">${arrow}</span></div>
+  <h3>${esc(x.n)}</h3><div class="meta"><span>${esc(x.col)}</span><b>$${x.p.toFixed(2)}</b></div></a>`}).join("");
+};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.c;render()}});
+document.querySelectorAll("[data-f]").forEach(a=>a.addEventListener("click",()=>{cur=a.dataset.f;render()}));
+render();
+
+// reveal on scroll
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+
+$("yr").textContent=new Date().getFullYear();
+if(EMAIL){$("contact").href="mailto:"+EMAIL;$("teamBtn").href="mailto:"+EMAIL+"?subject=Team%20order"}
+const msg=$("msg");
+$("jf").addEventListener("submit",async e=>{e.preventDefault();
+ const v=$("em").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent="Please enter a valid email address.";$("em").focus();return}
+ if(!FORM_URL){msg.textContent="Thanks! Sign-ups open soon.";return}
+ msg.textContent="Sending…";
+ try{const r=await fetch(FORM_URL,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({email:v})});
+  msg.textContent=r.ok?"You're on the list.":"That didn't go through. Please try again."}
+ catch(err){msg.textContent="That didn't go through. Please try again."}
+});
+}
+</script>
+</body>
+</html>
